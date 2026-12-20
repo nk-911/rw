@@ -1,0 +1,55 @@
+CREATE TABLE IF NOT EXISTS users (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(150) UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL,
+  role VARCHAR(20) NOT NULL DEFAULT 'commuter',
+  home_area VARCHAR(100),
+  work_area VARCHAR(100),
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS routes (
+  id SERIAL PRIMARY KEY,
+  origin VARCHAR(100) NOT NULL,
+  destination VARCHAR(100) NOT NULL,
+  transit_mode VARCHAR(30) NOT NULL,
+  fare NUMERIC(10,2) NOT NULL,
+  travel_time INTEGER NOT NULL,
+  peak_note TEXT,
+  status VARCHAR(20) DEFAULT 'pending',
+  is_flagged BOOLEAN NOT NULL DEFAULT FALSE,
+  created_by INTEGER REFERENCES users(id),
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS saved_routes (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+  route_id INTEGER REFERENCES routes(id) ON DELETE CASCADE,
+  UNIQUE(user_id, route_id)
+);
+
+CREATE TABLE IF NOT EXISTS delay_reports (
+  id SERIAL PRIMARY KEY,
+  route_id INTEGER REFERENCES routes(id) ON DELETE CASCADE,
+  user_id INTEGER REFERENCES users(id),
+  status VARCHAR(40) NOT NULL,
+  note TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS guides (
+  id SERIAL PRIMARY KEY,
+  title VARCHAR(150) NOT NULL,
+  category VARCHAR(50) NOT NULL,
+  content TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS bookmarks (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+  guide_id INTEGER REFERENCES guides(id) ON DELETE CASCADE,
+  UNIQUE(user_id, guide_id)
+);
