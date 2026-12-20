@@ -23,7 +23,8 @@ The frontend and API are deployed as separate Vercel projects, with PostgreSQL h
 ## Admin login
 
 Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the backend environment before starting the server. Use a unique admin password with at least 16 characters. The configured password is applied to the admin account when the backend starts.
-
+ADMIN_EMAIL=admin@routewise.com
+ADMIN_PASSWORD=70426a1d03567e760e12eb245255fa1d73339b40411aeb91
 ## Feature checklist
 
 - [x] Registration and login
