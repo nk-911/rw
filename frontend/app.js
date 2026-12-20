@@ -1,4 +1,11 @@
-const API = localStorage.getItem("routewise_api") || "http://localhost:3000";
+const isLocalHost = ["localhost", "127.0.0.1"].includes(location.hostname);
+const configuredApi = localStorage.getItem("routewise_api");
+const configuredApiIsLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(configuredApi || "");
+const API = configuredApi && (isLocalHost || !configuredApiIsLocal)
+  ? configuredApi
+  : isLocalHost
+    ? "http://localhost:3000"
+    : "https://routewise-api.vercel.app";
 const state = {
   view: "home",
   token: localStorage.getItem("routewise_token"),

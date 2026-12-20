@@ -11,12 +11,14 @@ RouteWise is a shared-transit route and fare guide for Accra commuters. It suppo
 
 ## Deployment
 
-- Frontend (GitHub Pages): Not deployed yet
-- Backend (Render): Not deployed yet
-- Frontend deployment URL: Add the GitHub Pages URL after deployment
-- Backend deployment URL: Add the Render service URL after deployment
-- Set `DATABASE_URL`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `PORT`, and `FRONTEND_URL` on Render.
-- In the deployed frontend, set `routewise_api` to the Render service URL before using the app.
+The frontend and API are deployed as separate Vercel projects, with PostgreSQL hosted by Render.
+
+- Frontend: `https://rw-frontend-two.vercel.app`
+- API: `https://routewise-api.vercel.app`
+- The frontend uses the local API at `http://localhost:3000` on localhost and the deployed API elsewhere. A `routewise_api` value in local storage can override this; local API overrides are ignored on deployed hosts.
+- Set `DATABASE_URL` to Render's external database URL in the Vercel API project's environment variables. Also set `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`.
+- Set `FRONTEND_URL` in the Vercel API project to the frontend's exact origin, `https://rw-frontend-two.vercel.app`. Multiple allowed origins can be comma-separated; include `http://localhost:5500` only if local frontend development needs access to the production API.
+- Redeploy the API after changing its environment variables.
 
 ## Admin login
 

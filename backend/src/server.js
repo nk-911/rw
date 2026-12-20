@@ -14,7 +14,17 @@ const JWT_SECRET = process.env.JWT_SECRET;
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
-app.use(cors({ origin: process.env.FRONTEND_URL || true }));
+const frontendOrigins = (process.env.FRONTEND_URL || "")
+  .split(",")
+  .map(origin => origin.trim())
+  .filter(Boolean);
+const corsOrigin = frontendOrigins.length
+  ? frontendOrigins
+  : process.env.NODE_ENV === "production"
+    ? false
+    : true;
+
+app.use(cors({ origin: corsOrigin }));
 app.use(express.json());
 
 const auth = async (req, res, next) => {
